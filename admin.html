@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ragnar Admin — Gestão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" target="_blank"><span class="brand-name">RAGNAR</span><span class="brand-sub">Painel administrativo</span></a>
+      <nav aria-label="Menu do painel">
+        <button class="side-link active" data-view="dashboard">Visão geral</button>
+        <button class="side-link" data-view="products">Produtos / loja</button>
+        <button class="side-link" data-view="orders">Pedidos</button>
+        <button class="side-link" data-view="reports">Relatórios</button>
+        <button class="side-link" data-view="settings">Configurações</button>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top"><div><h1>Gestão</h1><p>Controle a loja, produtos e pedidos da Ragnar.</p></div><a class="button button-outline" href="/" target="_blank">Ver site ↗</a></header>
+      <section class="view active" id="view-dashboard">
+        <div class="kpis"><div class="kpi"><span>Produtos</span><strong id="products-count">0</strong></div><div class="kpi"><span>Publicados</span><strong id="active-count">0</strong></div><div class="kpi"><span>Pedidos</span><strong id="orders-count">0</strong></div><div class="kpi"><span>Vendas</span><strong id="revenue-count">0 €</strong></div></div>
+        <div class="panel"><div class="panel-heading"><h2>Próximos passos</h2></div><p class="muted">O catálogo e os pedidos estão preparados. Para vender a todos os visitantes e cobrar online, ligue uma base de dados e um gateway de pagamento nas configurações técnicas do projeto.</p></div>
+      </section>
+      <section class="view" id="view-products">
+        <div class="panel"><div class="panel-heading"><h2>Produtos da loja</h2><button class="button" id="new-product">Novo produto +</button></div><div id="product-form" class="panel" hidden><div class="panel-heading"><h2 id="product-form-title">Novo produto</h2><button class="small-button" id="cancel-product" type="button">Fechar</button></div><form class="form-grid"><input id="product-id" type="hidden"><div class="field"><label for="product-name">Nome</label><input id="product-name" required></div><div class="field"><label for="product-category">Categoria</label><input id="product-category" required></div><div class="field"><label for="product-price">Preço (€)</label><input id="product-price" type="number" min="0" step="0.01" required></div><div class="field"><label for="product-stock">Stock</label><input id="product-stock" type="number" min="0" step="1" required></div><div class="field full"><label for="product-image">Imagem</label><input id="product-image" placeholder="assets/nome-da-imagem.jpg"></div><label class="check full"><input id="product-active" type="checkbox" checked> Publicar produto na loja</label><div class="action-row full"><button class="button" type="submit">Guardar produto</button></div></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Produto</th><th>Preço</th><th>Stock</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="products-table"></tbody></table></div></div>
+      </section>
+      <section class="view" id="view-orders"><div class="panel"><div class="panel-heading"><h2>Pedidos</h2><span class="muted">Atualização manual nesta versão</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Atualizar</th></tr></thead><tbody id="orders-table"></tbody></table></div></div></section>
+      <section class="view" id="view-reports"><div class="panel"><div class="panel-heading"><h2>Relatórios</h2><button class="button" id="print-report">Imprimir / PDF ↗</button></div><p class="muted">Resumo operacional da loja. Use “Imprimir / PDF” para guardar ou imprimir este relatório.</p><div class="kpis"><div class="kpi"><span>Faturação</span><strong id="report-revenue">0 €</strong></div><div class="kpi"><span>Pedidos</span><strong id="report-orders">0</strong></div><div class="kpi"><span>Ticket médio</span><strong id="report-average">0 €</strong></div><div class="kpi"><span>Stock total</span><strong id="report-stock">0</strong></div></div><div class="panel-heading"><h2>Stock por produto</h2></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Unidades</th><th>Estado</th></tr></thead><tbody id="report-products"></tbody></table></div></div></section>
+      <section class="view" id="view-settings"><div class="panel"><div class="panel-heading"><h2>Configurações</h2></div><form id="settings-form" class="form-grid"><div class="field"><label for="settings-brand">Nome da marca</label><input id="settings-brand"></div><div class="field"><label for="settings-whatsapp">WhatsApp</label><input id="settings-whatsapp"></div><div class="field full"><label for="settings-gateway">Gateway de pagamento</label><select id="settings-gateway"><option>Ainda não configurado</option><option>Stripe</option><option>Mollie</option><option>Ifthenpay</option><option>PayPal</option></select></div><div class="field full"><p class="muted">O gateway será ligado depois de escolher o fornecedor e fornecer as credenciais da conta. Nunca coloque chaves secretas no HTML.</p></div><div class="action-row full"><button class="button" type="submit">Guardar configurações</button></div></form></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="store.js"></script><script src="admin.js"></script>
+</body>
+</html>
+
